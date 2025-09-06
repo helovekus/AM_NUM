@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 КРУТОЙ КАЛЬКУЛЯТОР ДЛЯ БРОТКА 🔥</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <h1 class="title">🚀 КАЛЬКУЛЯТОР ДЛЯ НИКОЛАЯ НАГУСЛАЕВА 🚀</h1>
+            <div class="subtitle">Самый имбовый калькулятор на свете!</div>
+        </header>
+
+        <!-- Калькулятор -->
+        <div class="calculator">
+            <!-- Дисплей -->
+            <div class="display-container">
+                <div class="brand">CITIZEN</div>
+                <div class="model">CDB1401-BK</div>
+                
+                <div class="indicators">
+                    <span class="indicator">5/4</span>
+                    <span class="indicator">2POWER 14DIGIT<br>F4320 ADD2</span>
+                </div>
+                
+                <div class="display">
+                    <div class="display-text" id="display">0.</div>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="buttons">
+                <!-- Верхний ряд (память и функции) -->
+                <button class="btn memory" onclick="memoryClear()">MC</button>
+                <button class="btn memory" onclick="memoryRecall()">MR</button>
+                <button class="btn memory" onclick="memoryMinus()">M-</button>
+                <button class="btn memory" onclick="memoryPlus()">M+</button>
+                <button class="btn memory" onclick="squareRoot()">√</button>
+                <button class="btn memory" onclick="markUp()">MU</button>
+
+                <!-- Второй ряд -->
+                <button class="btn number" onclick="numberPress('7')">7</button>
+                <button class="btn number" onclick="numberPress('8')">8</button>
+                <button class="btn number" onclick="numberPress('9')">9</button>
+                <button class="btn special" onclick="clearInput()">CE</button>
+                <button class="btn special" onclick="allClear()">C</button>
+                <button class="btn special" onclick="tripleZero()">00-0</button>
+
+                <!-- Третий ряд -->
+                <button class="btn number" onclick="numberPress('4')">4</button>
+                <button class="btn number" onclick="numberPress('5')">5</button>
+                <button class="btn number" onclick="numberPress('6')">6</button>
+                <button class="btn memory" onclick="percentage()">%</button>
+                <button class="btn memory" onclick="plusMinus()">+/-</button>
+                <button class="btn operator" onclick="operation('÷')">÷</button>
+
+                <!-- Четвертый ряд -->
+                <button class="btn number" onclick="numberPress('1')">1</button>
+                <button class="btn number" onclick="numberPress('2')">2</button>
+                <button class="btn number" onclick="numberPress('3')">3</button>
+                <button class="btn operator" onclick="operation('×')">×</button>
+                <button class="btn operator" onclick="operation('-')">-</button>
+                <button class="btn operator" onclick="operation('+')">+</button>
+
+                <!-- Пятый ряд -->
+                <button class="btn number" onclick="numberPress('0')">0</button>
+                <button class="btn number" onclick="numberPress('00')">00</button>
+                <button class="btn number" onclick="numberPress('000')">000</button>
+                <button class="btn number" onclick="numberPress('.')">.</button>
+                <button class="btn equals" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- История -->
+        <div class="history">
+            <h3>📊 История вычислений:</h3>
+            <div class="history-list" id="historyList"></div>
+            <button class="clear-history" onclick="clearHistory()">🗑️ Очистить историю</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

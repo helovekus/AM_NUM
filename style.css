@@ -1,0 +1,330 @@
+/* Калькулятор в стиле Windows 11 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f3f3f3 0%, #e8e8e8 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #323130;
+}
+
+.container {
+    max-width: 500px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #323130;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #605e5c;
+}
+
+/* Калькулятор */
+.calculator {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        0 1px 2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e1dfdd;
+}
+
+/* Дисплей */
+.display-container {
+    background: #faf9f8;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e1dfdd;
+}
+
+.brand {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #323130;
+    margin-bottom: 4px;
+}
+
+.model {
+    font-size: 0.875rem;
+    color: #605e5c;
+    margin-bottom: 12px;
+}
+
+.power-info-top {
+    text-align: right;
+    margin-bottom: 8px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.power-text, .digit-text {
+    font-size: 0.75rem;
+    color: #605e5c;
+    margin-bottom: 2px;
+}
+
+.indicators {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    color: #8a8886;
+}
+
+.display {
+    background: #ffffff;
+    border: 1px solid #d2d0ce;
+    border-radius: 6px;
+    padding: 16px;
+    text-align: right;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.display-text {
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #323130;
+    font-family: 'Segoe UI', monospace;
+    letter-spacing: 1px;
+}
+
+/* Кнопки */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.btn {
+    padding: 16px 12px;
+    border: 1px solid #d2d0ce;
+    border-radius: 6px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #ffffff;
+    color: #323130;
+    position: relative;
+}
+
+.btn:hover {
+    background: #f3f2f1;
+    border-color: #8a8886;
+}
+
+.btn:active {
+    background: #edebe9;
+    transform: translateY(1px);
+}
+
+/* Стили кнопок */
+.btn.number {
+    background: #ffffff;
+    color: #323130;
+    border: 1px solid #d2d0ce;
+}
+
+.btn.number:hover {
+    background: #f3f2f1;
+    border-color: #8a8886;
+}
+
+.btn.operator {
+    background: #f3f2f1;
+    color: #323130;
+    border: 1px solid #d2d0ce;
+    font-weight: 500;
+}
+
+.btn.operator:hover {
+    background: #edebe9;
+    border-color: #8a8886;
+}
+
+.btn.memory {
+    background: #f3f2f1;
+    color: #323130;
+    border: 1px solid #d2d0ce;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.btn.memory:hover {
+    background: #edebe9;
+    border-color: #8a8886;
+}
+
+.btn.special {
+    background: #0078d4;
+    color: #ffffff;
+    border: 1px solid #0078d4;
+    font-weight: 500;
+}
+
+.btn.special:hover {
+    background: #106ebe;
+    border-color: #106ebe;
+}
+
+.btn.equals {
+    background: #0078d4;
+    color: #ffffff;
+    border: 1px solid #0078d4;
+    font-size: 1.125rem;
+    font-weight: 500;
+    grid-column: span 2;
+}
+
+.btn.equals:hover {
+    background: #106ebe;
+    border-color: #106ebe;
+}
+
+/* История */
+.history {
+    margin-top: 24px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e1dfdd;
+}
+
+.history h3 {
+    color: #323130;
+    margin-bottom: 12px;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.history-list {
+    background: #faf9f8;
+    border: 1px solid #e1dfdd;
+    border-radius: 6px;
+    padding: 12px;
+    min-height: 80px;
+    max-height: 160px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.history-item {
+    color: #323130;
+    font-family: 'Segoe UI', monospace;
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid #f3f2f1;
+    font-size: 0.875rem;
+}
+
+.clear-history {
+    background: #f3f2f1;
+    color: #323130;
+    border: 1px solid #d2d0ce;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.875rem;
+}
+
+.clear-history:hover {
+    background: #edebe9;
+    border-color: #8a8886;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+    
+    .title {
+        font-size: 1.75rem;
+    }
+    
+    .buttons {
+        gap: 6px;
+    }
+    
+    .btn {
+        padding: 14px 10px;
+        font-size: 0.875rem;
+    }
+    
+    .display-text {
+        font-size: 1.75rem;
+    }
+}
+
+/* Скроллбар для истории */
+.history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: #f3f2f1;
+    border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: #d2d0ce;
+    border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: #8a8886;
+}
+
+/* Фокус для доступности */
+.btn:focus {
+    outline: 2px solid #0078d4;
+    outline-offset: 2px;
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator {
+    animation: fadeIn 0.3s ease-out;
+}
